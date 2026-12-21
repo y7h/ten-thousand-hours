@@ -1,0 +1,16 @@
+{
+  "name": "만 시간 카운터",
+  "short_name": "만 시간",
+  "description": "연습 시간을 더해 10,000시간까지 세는 카운터",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d6a39",
+  "theme_color": "#1d6a39",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
