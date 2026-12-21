@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1d6a39">
+<meta name="theme-color" content="#1e2a4a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -10,11 +10,11 @@
 <meta name="apple-mobile-web-app-title" content="만 시간">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>만 시간 카운터</title>
-<meta name="claude:search" content="연습한 시간을 날마다 더해 10,000시간까지 얼마나 남았는지 보여 주는 개인 연습 시간 카운터. 날짜와 시간을 골라 기록하면 총합, 남은 시간, 이번 주·이번 달 합계, 주별 막대, 기록 목록이 갱신된다. 초록 페어웨이 위에 공이 깃발을 향해 나아가는 모습으로 진행률을 보여 주며, 골프 외에 다른 활동도 추가할 수 있다. 1만 시간의 법칙 트래커, 연습 일지, 습관 기록 앱.">
+<meta name="claude:search" content="연습한 시간을 날마다 더해 10,000시간까지 얼마나 남았는지 보여 주는 개인 연습 시간 카운터. 날짜와 시간을 골라 기록하면 총합, 남은 시간, 이번 주·이번 달 합계, 주별 막대, 기록 목록이 갱신된다. 남색 바탕의 홀 그림에서 공이 깃발을 향해 나아가는 모습으로 진행률을 보여 주며, 골프 외에 다른 활동도 추가할 수 있다. 1만 시간의 법칙 트래커, 연습 일지, 습관 기록 앱.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1510);--ink:light-dark(#13201a,#e8f0eb);--mut:light-dark(#5a6b61,#9db0a5);--line:light-dark(#dde6e0,#22342a);--card:light-dark(#f3f7f4,#132019);--g:light-dark(#1d6a39,#134a29);--g2:light-dark(#2e8a4e,#1f6b3a);--acc:#ffd23f;--red:#e5484d}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d111c);--ink:light-dark(#141a2a,#e8ecf4);--mut:light-dark(#5a6378,#9ea7bb);--line:light-dark(#dde2ec,#252d42);--card:light-dark(#f2f4f8,#161c2c);--g:light-dark(#1e2a4a,#151d36);--g2:light-dark(#34466f,#2a3a62);--acc:#ffb38a;--btn:light-dark(#1e2a4a,#ffb38a);--btnInk:light-dark(#fff,#141a2a);--red:#e5484d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -32,17 +32,18 @@ header{background:var(--g);color:#fff;padding:calc(18px + env(safe-area-inset-to
 h1{font-size:17px;margin:0;font-weight:700;opacity:.9}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{min-height:36px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-size:15px}
-.chip[aria-pressed=true]{background:#fff;color:#13201a}
+.chip[aria-pressed=true]{background:#fff;color:#1e2a4a}
 #tot{font-size:clamp(64px,19vw,120px);line-height:1;margin:22px 0 4px}
 #tot small{font-size:.32em;font-weight:700;margin-left:6px}
 .sub{font-size:17px;margin:0;opacity:.92}
 .sub b{color:var(--acc)}
-.hole{position:relative;height:84px;margin:26px 0 8px;border-radius:44px;background:repeating-linear-gradient(90deg,var(--g2) 0 28px,color-mix(in srgb,var(--g2) 82%,#fff) 28px 56px)}
+.hole{position:relative;height:84px;margin:26px 0 8px;border-radius:44px;background:var(--g2)}
 .tee{position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:2px;background:#fff;opacity:.6}
-.green{position:absolute;right:6px;top:6px;bottom:6px;width:72px;border-radius:50%;background:color-mix(in srgb,var(--g2) 60%,#9be3a6)}
+.green{position:absolute;right:6px;top:6px;bottom:6px;width:72px;border-radius:50%;background:color-mix(in srgb,#fff 13%,var(--g2))}
 .flag{position:absolute;right:38px;bottom:30px;width:2px;height:44px;background:#fff}
-.flag::after{content:"";position:absolute;left:2px;top:0;border-left:22px solid var(--red);border-top:8px solid transparent;border-bottom:8px solid transparent}
-.cup{position:absolute;right:34px;bottom:27px;width:10px;height:5px;border-radius:50%;background:#0a2614}
+.flag::after{content:"";position:absolute;left:2px;top:0;border-left:22px solid var(--acc);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.cup{position:absolute;right:34px;bottom:27px;width:10px;height:5px;border-radius:50%;background:#0b1020}
+.path{position:absolute;left:30px;right:80px;top:50%;border-top:2px dashed rgba(255,255,255,.28)}
 .mk{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed rgba(255,255,255,.45)}
 .mk span{position:absolute;bottom:-22px;left:0;transform:translateX(-50%);font-size:12px;white-space:nowrap;opacity:.8}
 #ball{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 35%,#dfe6e1 70%,#b9c4bd);box-shadow:0 3px 6px rgba(0,0,0,.35);transition:left .8s cubic-bezier(.2,.8,.2,1)}
@@ -56,8 +57,8 @@ form{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:14p
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .pre{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pre button{background:var(--bg);border:1.5px solid var(--line);min-width:56px;padding:0 10px}
-.pre button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
-#go{background:var(--g);color:#fff;font-size:18px;min-height:54px;border-radius:14px}
+.pre button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}
+#go{background:var(--btn);color:var(--btnInk);font-size:18px;min-height:54px;border-radius:14px}
 #go:disabled{opacity:.6}
 #status{font-size:14px;color:var(--mut);margin:0}
 #status.err{color:var(--red)}
@@ -85,12 +86,12 @@ form{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:14p
 .empty{color:var(--mut);padding:14px 0}
 #more{margin-top:12px;width:100%}
 .addact{display:flex;gap:6px}
-.addact input{min-height:36px;padding:4px 10px;width:9em;background:rgba(255,255,255,.95);color:#13201a;border:0}
-.addact button{min-height:36px;background:var(--acc);color:#13201a;border-radius:99px}
+.addact input{min-height:36px;padding:4px 10px;width:9em;background:rgba(255,255,255,.95);color:#141a2a;border:0}
+.addact button{min-height:36px;background:var(--acc);color:#141a2a;border-radius:99px}
 
-#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:#13201a;color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .25s,visibility .25s;visibility:hidden;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:#141a2a;color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .25s,visibility .25s;visibility:hidden;max-width:calc(100% - 32px)}
 #toast.on{transform:translate(-50%,0);visibility:visible}
-#toast button{background:var(--acc);color:#13201a;min-height:38px}
+#toast button{background:var(--acc);color:#141a2a;min-height:38px}
 #confirm{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:20px}
 #confirm.on{display:grid}
 #confirm div{background:var(--bg);border-radius:18px;padding:20px;max-width:340px;width:100%}
@@ -102,8 +103,8 @@ form{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:14p
 <header><div class="w">
   <div class="top"><h1>만 시간 카운터</h1><div class="chips" id="acts"></div></div>
   <div id="tot" class="num">0<small>시간</small></div>
-  <p class="sub" id="sub">불평 해금까지 <b>10,000시간</b></p>
-  <div class="hole" aria-hidden="true" id="hole"><div class="tee"></div><div class="green"></div><div class="cup"></div><div class="flag"></div><div id="ball" style="left:20px"></div></div>
+  <p class="sub" id="sub">만 시간까지 <b>10,000시간</b></p>
+  <div class="hole" aria-hidden="true" id="hole"><div class="path"></div><div class="tee"></div><div class="green"></div><div class="cup"></div><div class="flag"></div><div id="ball" style="left:20px"></div></div>
   <div class="legend"><span>티 · 0시간</span><span id="pct">0%</span><span>홀컵 · 10,000시간</span></div>
 </div></header>
 
@@ -189,7 +190,7 @@ function render(){
   const tot=mine.reduce((s,l)=>s+(+l.min||0),0), th=tot/60;
   $('tot').innerHTML=esc(hrs(tot))+'<small>시간</small>';
   const left=Math.max(0,GOAL*60-tot);
-  $('sub').innerHTML=left>0?`${cur==='골프'?'불평 해금까지':'1만 시간까지'} <b>${esc(hrs(left))}시간</b>`:'<b>1만 시간 달성!</b> 이제 불평해도 됩니다';
+  $('sub').innerHTML=left>0?`만 시간까지 <b>${esc(hrs(left))}시간</b>`:'<b>1만 시간 달성!</b> 이제 전문가예요';
   const pct=Math.min(100,th/GOAL*100);
   $('pct').textContent=(pct<1?pct.toFixed(2):pct.toFixed(1))+'%';
   const hole=$('hole'),W=hole.clientWidth||300;
