@@ -45,15 +45,22 @@ h1{font-size:16px;margin:0;font-weight:700;opacity:.85}
 .sub{font-size:17px;margin:0;opacity:.95}
 .sub b{color:var(--hdInk);background:color-mix(in srgb,var(--p-fill) 40%,transparent);border-radius:6px;padding:0 5px}
 #goalBtn{margin-top:14px;font-size:14px;font-weight:700}
-.ms{position:relative;height:64px;margin:26px 10px 0}
+.ms{position:relative;height:64px;margin:30px 10px 0}
 .ms .ln{position:absolute;left:0;right:0;top:13px;height:6px;border-radius:3px;background:var(--trBase)}
 .ms .ln i{display:block;height:100%;border-radius:3px;background:var(--p-fill);transition:width .8s cubic-bezier(.2,.8,.2,1)}
-.nd{position:absolute;top:8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--hd);border:2px solid color-mix(in srgb,var(--hdInk) 30%,transparent)}
+.nd{position:absolute;top:8px;width:16px;height:16px;min-height:0;padding:0;margin-left:-8px;border-radius:50%;z-index:1;background:var(--hd);border:2px solid color-mix(in srgb,var(--hdInk) 30%,transparent)}
 .nd.on{background:var(--p-fill);border-color:color-mix(in srgb,var(--hdInk) 25%,var(--p-fill))}
 .nd.nx{border-color:var(--hdInk);box-shadow:0 0 0 4px color-mix(in srgb,var(--hdInk) 14%,transparent)}
 .nd b{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap;opacity:.75}
 .nd.on b,.nd.nx b{opacity:1}
-.me{position:absolute;top:5px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--hdInk);box-shadow:0 0 0 5px color-mix(in srgb,var(--hdInk) 18%,transparent);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.nd::after{content:"";position:absolute;inset:-14px -6px}
+#tip{position:absolute;bottom:42px;transform:translateX(-50%);background:var(--hdInk);color:var(--hd);font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:2}
+#tip::after{content:"";position:absolute;top:100%;left:var(--ax,50%);margin-left:-6px;border:6px solid transparent;border-top-color:var(--hdInk)}
+.cps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.cps span{display:inline-flex;align-items:center;background:var(--card);border-radius:99px;padding-left:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.cps button{min-height:36px;min-width:36px;padding:0;background:none;color:var(--mut);font-size:18px;font-weight:400}
+.cpadd{display:flex;gap:8px}.cpadd button{flex:none}
+.me{position:absolute;top:5px;pointer-events:none;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--hdInk);box-shadow:0 0 0 5px color-mix(in srgb,var(--hdInk) 18%,transparent);transition:left .8s cubic-bezier(.2,.8,.2,1)}
 .pc{font-size:14px;opacity:.8;margin:10px 0 0}
 
 main{padding:20px 0 calc(60px + env(safe-area-inset-bottom))}
@@ -108,12 +115,12 @@ form{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:16p
 #more{margin-top:12px;width:100%}
 .bk{display:flex;gap:8px;flex-wrap:wrap}.bk button{flex:1 1 140px}.note{font-size:14px;color:var(--mut)}
 
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:#151821;color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .25s,visibility .25s;visibility:hidden;max-width:calc(100% - 32px)}
+#toast{position:fixed;z-index:11;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:#151821;color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .25s,visibility .25s;visibility:hidden;max-width:calc(100% - 32px)}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 #toast button{background:var(--p-hd);color:var(--p-ink);min-height:38px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:end center;padding:16px}
+.ov{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.5);display:none;place-items:end center;padding:16px}
 .ov.on{display:grid}
-.ov>div{background:var(--bg);border-radius:22px;padding:20px;max-width:440px;width:100%;margin-bottom:env(safe-area-inset-bottom)}
+.ov>div{background:var(--bg);border-radius:22px;padding:20px;max-width:440px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;margin-bottom:env(safe-area-inset-bottom)}
 .ov h3{margin:0 0 14px;font-size:19px}
 .ov p{margin:0 0 16px}
 .ov nav{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
@@ -208,10 +215,15 @@ form{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:16p
 </div></div>
 <div class="ov" id="gsheet"><div role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <h3 id="gTitle">목표 정하기</h3>
-  <p class="note" style="margin:-6px 0 14px">만 시간이 멀게 느껴지면 가까운 목표부터 세워 보세요. 목표를 기준으로 진행률과 완주 예상이 계산돼요.</p>
+  <p class="note" style="margin:-6px 0 14px">끝 목표는 이정표 선의 오른쪽 끝이에요. 만 시간이 멀게 느껴지면 가까운 목표부터 세워 보세요.</p>
+  <span class="lb">끝 목표</span>
   <div class="go" id="gOpts" role="group" aria-label="목표 시간"></div>
   <label for="gIn" style="margin-top:14px">직접 입력 (시간)</label>
   <input type="number" id="gIn" inputmode="numeric" min="1" step="1" placeholder="예: 1500">
+  <span class="lb" style="margin-top:20px">중간 목표 (최대 5개)</span>
+  <p class="note" style="margin:0 0 10px">선 위에 실제 비율대로 점이 찍혀요. 끝 목표보다 작은 시간만 넣을 수 있어요.</p>
+  <div class="cps" id="gCps"></div>
+  <div class="cpadd"><input type="number" id="cpIn" inputmode="numeric" min="1" step="1" placeholder="예: 100" aria-label="중간 목표 시간"><button type="button" id="cpAdd">추가</button></div>
   <p id="gErr" class="note" style="color:var(--red)" hidden></p>
   <nav><button type="button" id="gCancel">취소</button><button type="button" id="gSave" style="background:var(--btn);color:var(--btnInk)">저장</button></nav>
 </div></div>
@@ -221,7 +233,6 @@ form{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:16p
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GOAL=10000, MAXA=5;
-const TR=[0,10,100,500,1000,2500,5000,10000], TRL=['0','10','100','500','1천','2,500','5천','1만'];
 const PRE=[0.5,1,1.5,2,3,4];
 const PACE=[[7,'1주'],[28,'4주'],[91,'3개월'],[182,'6개월'],[365,'1년']];
 // ColorHunt 역대 인기 상위 5개 배색 (네 가지 색) + 글자용 진한 색
@@ -247,7 +258,7 @@ let touched=false, shownDay=today();
 
 function freeColor(skip){const used=new Set(acts.filter(a=>a!==skip).map(a=>a.c));const i=PAL.findIndex((_,i)=>!used.has(i));return i<0?0:i}
 function norm(){
-  acts=acts.filter(a=>a&&a.name).map(a=>({name:String(a.name).slice(0,20),c:a.c,goal:+a.goal>0?Math.round(+a.goal):GOAL,at:a.at||Date.now()}));
+  acts=acts.filter(a=>a&&a.name).map(a=>({name:String(a.name).slice(0,20),c:a.c,goal:+a.goal>0?Math.round(+a.goal):GOAL,cps:Array.isArray(a.cps)?[...new Set(a.cps.map(v=>Math.round(+v)).filter(v=>v>0))].slice(0,5):[],at:a.at||Date.now()}));
   const names=new Set(acts.map(a=>a.name));
   logs.forEach(l=>{if(l.act&&!names.has(l.act)){acts.push({name:String(l.act),c:undefined,goal:GOAL,at:Date.now()});names.add(l.act)}});
   acts.forEach(a=>{if(!(Number.isInteger(a.c)&&a.c>=0&&a.c<PAL.length))a.c=freeColor(a)});
@@ -268,15 +279,31 @@ function theme(){
   $('tc').content=matchMedia('(prefers-color-scheme: dark)').matches?p.ink:p.hd;
 }
 
-function nodes(goal){
-  if(goal===GOAL)return TR.map((v,i)=>({v,l:TRL[i]}));
-  return [0,1,2,3,4,5].map(i=>{const v=Math.round(goal*i/5*100)/100;return{v,l:short(v)}});
+// 이정표 선: 0 ~ 끝 목표를 실제 비율대로. 중간 목표는 이용자가 정한 점. 숫자가 겹치면 점만 표시(누르면 말풍선)
+const cpsOf=(a,goal)=>(a.cps||[]).filter(v=>v>0&&v<goal).sort((x,y)=>x-y);
+function nodes(goal,W){
+  const N=[{v:0,l:'0',end:1},...cpsOf(curAct(),goal).map(v=>({v,l:short(v)})),{v:goal,l:short(goal),end:1}];
+  const lw=l=>l.length*7.5+10, x=n=>n.v/goal*W, shown=N.filter(n=>n.end);
+  N.forEach(n=>{if(n.end){n.show=true;return}n.show=shown.every(m=>Math.abs(x(m)-x(n))>=(lw(m.l)+lw(n.l))/2);if(n.show)shown.push(n)});
+  return N;
 }
-function trackPos(h,N){
-  const T=N.map(n=>n.v), last=T[T.length-1];
-  if(h>=last)return 1;
-  let i=0;while(i<T.length-2&&h>=T[i+1])i++;
-  return (i+(h-T[i])/(T[i+1]-T[i]))/(T.length-1);
+const curTot=()=>logs.filter(l=>l.act===cur).reduce((s,l)=>s+(+l.min||0),0);
+let tipT=0;
+function showTip(btn){
+  const tip=$('tip'), ms=$('ms'), tot=curTot();
+  // 손가락으로 따로 누르기 어려울 만큼 붙어 있는 점들은 한꺼번에 보여 줌
+  const all=[...ms.querySelectorAll('.nd')], x=e=>e.offsetLeft;
+  let i=all.indexOf(btn), lo=i, hi=i;
+  while(lo>0&&x(all[lo])-x(all[lo-1])<18)lo--;
+  while(hi<all.length-1&&x(all[hi+1])-x(all[hi])<18)hi++;
+  const vs=all.slice(lo,hi+1).map(e=>+e.dataset.tip).filter((v,k,A)=>v>0||A.length===1), nx=vs.find(v=>v*60>tot);
+  tip.textContent=vs.length===1?`${vs[0].toLocaleString()}시간 · ${nx?hrs(nx*60-tot)+'시간 남음':'통과!'}`
+    :`${vs.map(v=>v.toLocaleString()).join(' · ')}시간 · ${nx?`${nx.toLocaleString()}까지 ${hrs(nx*60-tot)}시간`:'모두 통과!'}`;
+  tip.hidden=false;
+  btn=all[Math.round((lo+hi)/2)];
+  const c=btn.offsetLeft+btn.offsetWidth/2, w=tip.offsetWidth, W=ms.clientWidth, L=Math.min(Math.max(c,w/2-10),W-w/2+10);
+  tip.style.left=L+'px'; tip.style.setProperty('--ax',(c-L+w/2)+'px');
+  clearTimeout(tipT); tipT=setTimeout(()=>tip.hidden=true,3000);
 }
 
 function renderDate(){
@@ -311,15 +338,16 @@ function render(){
   if(goal<GOAL){
     $('sub').innerHTML=met?`<b>목표 ${esc(goal.toLocaleString())}시간 달성!</b>`:`목표 ${esc(goal.toLocaleString())}시간까지 <b>${esc(hrs(goal*60-tot))}시간</b>`;
     $('pct').textContent=`목표의 ${f1(Math.min(100,th/goal*100))}% · 1만 시간까지 ${hrs(left10)}시간 (${f1(Math.min(100,th/GOAL*100))}%)`;
-    $('goalBtn').textContent=met?'다음 목표 고르기 ▾':`목표 ${goal.toLocaleString()}시간 ▾`;
+    const nc=cpsOf(curAct(),goal).length;
+    $('goalBtn').textContent=met?'다음 목표 고르기 ▾':`목표 ${goal.toLocaleString()}시간${nc?` · 중간 ${nc}개`:''} ▾`;
   }else{
     $('sub').innerHTML=left10>0?`만 시간까지 <b>${esc(hrs(left10))}시간</b>`:'<b>1만 시간 달성!</b> 이제 전문가예요';
     $('pct').textContent=`전체의 ${f1(Math.min(100,th/GOAL*100))}%`;
-    $('goalBtn').textContent='중간 목표 정하기 ▾';
+    {const nc=cpsOf(curAct(),goal).length;$('goalBtn').textContent=nc?`목표 1만 시간 · 중간 ${nc}개 ▾`:'목표 · 중간 목표 정하기 ▾';}
   }
 
-  const N=nodes(goal), pos=trackPos(th,N)*100, nxi=N.findIndex(n=>n.v>th);
-  $('ms').innerHTML=`<div class="ln"><i style="width:${pos}%"></i></div>`+N.map((n,i)=>`<div class="nd${th>=n.v?' on':''}${i===nxi?' nx':''}" style="left:${i/(N.length-1)*100}%"><b>${esc(n.l)}</b></div>`).join('')+`<div class="me" style="left:${pos}%"></div>`;
+  const N=nodes(goal,$('ms').clientWidth||320), pos=Math.min(1,th/goal)*100, nxi=N.findIndex(n=>n.v>th);
+  $('ms').innerHTML=`<div class="ln"><i style="width:${pos}%"></i></div>`+N.map((n,i)=>`<button type="button" class="nd${th>=n.v?' on':''}${i===nxi?' nx':''}" data-tip="${n.v}" aria-label="${n.v.toLocaleString()}시간" style="left:${n.v/goal*100}%">${n.show?`<b>${esc(n.l)}</b>`:''}</button>`).join('')+`<div class="me" style="left:${pos}%"></div><div id="tip" role="status" hidden></div>`;
 
   const now=new Date(), mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
   const ws=ymd(mon), ms=ymd(new Date(now.getFullYear(),now.getMonth(),1));
@@ -336,7 +364,7 @@ function render(){
   else{$('sEta').textContent='–';$('sEtaL').innerHTML=`<u>최근 ${pl} ▾</u> 기록이 없어요`}
   $('seg').innerHTML=PACE.map(([d,t])=>`<button type="button" data-pace="${d}" aria-pressed="${d===pace}">${t}</button>`).join('');
 
-  const NV=[...new Set([...N.map(n=>n.v),...TR])].sort((a,b)=>a-b);
+  const NV=[...new Set([...N.map(n=>n.v),GOAL])].sort((a,b)=>a-b);
   const nx=NV.find(m=>m>th)||GOAL, pv=[...NV].reverse().find(m=>m<=th)||0;
   $('nTxt').innerHTML=th>=GOAL?'모든 이정표 통과':`다음 이정표 <b>${nx.toLocaleString()}시간</b>까지 ${esc(hrs(nx*60-tot))}시간 남음`;
   $('nBar').style.width=(th>=GOAL?100:(th-pv)/(nx-pv)*100)+'%';
@@ -391,14 +419,28 @@ let gPick=GOAL;
 function openGoal(){
   const a=curAct(), th=logs.filter(l=>l.act===a.name).reduce((s,l)=>s+(+l.min||0),0)/60;
   gPick=a.goal||GOAL; if(gPick<=th&&gPick<GOAL)gPick=GOALS.find(g=>g>th)||GOAL;
-  $('gIn').value=GOALS.includes(gPick)?'':gPick; $('gErr').hidden=true; drawGoal(); $('gsheet').classList.add('on');
+  gCps=[...(a.cps||[])].sort((x,y)=>x-y);
+  $('gIn').value=GOALS.includes(gPick)?'':gPick; $('cpIn').value=''; $('gErr').hidden=true; drawGoal(); $('gsheet').classList.add('on');
 }
-function drawGoal(){$('gOpts').innerHTML=GOALS.map(g=>`<button type="button" data-goal="${g}" aria-pressed="${g===gPick&&!$('gIn').value}">${short(g)}</button>`).join('')}
+let gCps=[];
+const gVal=()=>{const v=$('gIn').value.trim();return v?Math.round(+v):gPick};
+function gErr(t){$('gErr').textContent=t;$('gErr').hidden=!t}
+function addCp(){
+  const v=Math.round(+$('cpIn').value), g=gVal();
+  if(!(v>0))return gErr('0보다 큰 시간을 입력하세요.');
+  if(v>=g)return gErr(`끝 목표(${g.toLocaleString()}시간)보다 작아야 해요.`);
+  if(gCps.includes(v))return gErr('이미 있는 중간 목표예요.');
+  if(gCps.length>=5)return gErr('중간 목표는 5개까지 넣을 수 있어요.');
+  gCps=[...gCps,v].sort((x,y)=>x-y); $('cpIn').value=''; gErr(''); drawGoal();
+}
+function drawGoal(){$('gCps').innerHTML=gCps.length?gCps.map(v=>`<span>${v.toLocaleString()}시간<button type="button" data-cprm="${v}" aria-label="${v}시간 지우기">×</button></span>`).join(''):'<span style="padding:6px 12px;font-weight:400;color:var(--mut)">아직 없어요</span>';
+  $('gOpts').innerHTML=GOALS.map(g=>`<button type="button" data-goal="${g}" aria-pressed="${g===gPick&&!$('gIn').value}">${short(g)}</button>`).join('')}
 function saveGoal(){
   const v=$('gIn').value.trim(), g=v?Math.round(+v):gPick;
   if(!(g>0&&g<=GOAL)){$('gErr').textContent='1 ~ 10,000 사이로 입력하세요.';$('gErr').hidden=false;return}
-  const a=curAct(); if(a.virtual)acts.push({name:a.name,c:a.c,goal:g,at:Date.now()});else a.goal=g;
-  if(persist()){$('gsheet').classList.remove('on');render();toast(`목표를 ${g.toLocaleString()}시간으로 정했어요`)}
+  const keep=gCps.filter(v=>v<g), dropped=gCps.length-keep.length;
+  const a=curAct(); if(a.virtual)acts.push({name:a.name,c:a.c,goal:g,cps:keep,at:Date.now()});else{a.goal=g;a.cps=keep}
+  if(persist()){$('gsheet').classList.remove('on');render();toast(`목표 ${g.toLocaleString()}시간 · 중간 목표 ${keep.length}개`+(dropped?` (끝 목표 이상 ${dropped}개 제외)`:''))}
 }
 function closeSheet(){$('sheet').classList.remove('on');editing=null}
 function saveSheet(){
@@ -447,7 +489,7 @@ async function importBackup(f){
       logs.push({id:l.id,act:String(l.act||DEF).slice(0,20),date:l.date,min,memo:String(l.memo||'').slice(0,200),at:+l.at||Date.now()});have.add(l.id);n++;
     }
     const names=new Set(acts.map(a=>a.name));
-    (Array.isArray(d.acts)?d.acts:[]).forEach(a=>{const nm=String(a?.name||'').slice(0,20);if(nm&&!names.has(nm)){acts.push({name:nm,c:a.c,goal:a.goal,at:Date.now()});names.add(nm)}});
+    (Array.isArray(d.acts)?d.acts:[]).forEach(a=>{const nm=String(a?.name||'').slice(0,20);if(nm&&!names.has(nm)){acts.push({name:nm,c:a.c,goal:a.goal,cps:a.cps,at:Date.now()});names.add(nm)}});
     norm();
     if(persist()){render();toast(`기록 ${n}개를 불러왔어요`)}
   }catch(err){status('불러오기 실패: '+(err?.message||err),true)}
@@ -464,6 +506,9 @@ document.addEventListener('click',e=>{
   else if(t.id==='goalBtn')openGoal();
   else if(t.dataset.goal){gPick=+t.dataset.goal;$('gIn').value='';drawGoal()}
   else if(t.id==='gSave')saveGoal();
+  else if(t.id==='cpAdd')addCp();
+  else if(t.dataset.cprm){gCps=gCps.filter(v=>v!==+t.dataset.cprm);drawGoal()}
+  else if(t.dataset.tip)showTip(t);
   else if(t.id==='gCancel')$('gsheet').classList.remove('on');
   else if(t.id==='iSave')saveSheet();
   else if(t.id==='iCancel')closeSheet();
@@ -491,6 +536,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.target.id==='iName'&&e.key==='Enter'){e.preventDefault();saveSheet()}
   if(e.target.id==='gIn'&&e.key==='Enter'){e.preventDefault();saveGoal()}
+  if(e.target.id==='cpIn'&&e.key==='Enter'){e.preventDefault();addCp()}
   if(e.key==='Escape'){$('confirm').classList.remove('on');closeSheet();$('gsheet').classList.remove('on')}
 });
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
