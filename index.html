@@ -105,7 +105,16 @@ form{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:16p
 .wk .t i{display:block;height:100%;background:var(--btn);border-radius:5px;min-width:2px}
 .wk .v{text-align:end;font-variant-numeric:tabular-nums}
 
-#hist{list-style:none;margin:0;padding:0 14px}
+#hist{padding:0 14px}
+#hist ul{list-style:none;margin:0;padding:0 0 6px}
+#hist summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer;background:var(--card);position:sticky;z-index:1}
+#hist summary::-webkit-details-marker{display:none}
+#hist summary::before{content:"";flex:none;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s;margin:0 4px 0 2px}
+#hist details[open]>summary::before{transform:rotate(45deg)}
+#hist summary span{margin-left:auto;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+#hist .yr>summary{top:0;font-size:17px;border-bottom:1px solid var(--line)}
+#hist .mo>summary{top:46px;font-size:15px;padding-left:14px;border-bottom:1px solid var(--line)}
+#hist .mo ul{padding-left:14px}
 .hbox{max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;border-radius:16px;-webkit-overflow-scrolling:touch;
  background:linear-gradient(var(--card) 30%,transparent) top/100% 28px no-repeat local,linear-gradient(transparent,var(--card) 70%) bottom/100% 28px no-repeat local,
  radial-gradient(farthest-side at 50% 0,rgba(0,0,0,.14),transparent) top/100% 12px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(0,0,0,.14),transparent) bottom/100% 12px no-repeat scroll,var(--card)}
@@ -122,7 +131,8 @@ h2 small{font-size:14px;font-weight:600;color:var(--mut);margin-left:8px}
 
 #toast{position:fixed;z-index:11;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:#151821;color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .25s,visibility .25s;visibility:hidden;max-width:calc(100% - 32px)}
 #toast.on{transform:translate(-50%,0);visibility:visible}
-#toast button{background:var(--p-hd);color:var(--p-ink);min-height:38px}
+#toast span{white-space:nowrap}
+#toast button{white-space:nowrap;flex:none;background:var(--p-hd);color:var(--p-ink);min-height:38px}
 .ov{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.5);display:none;place-items:end center;padding:16px}
 .ov.on{display:grid}
 .ov>div{background:var(--bg);border-radius:22px;padding:20px;max-width:440px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;margin-bottom:env(safe-area-inset-bottom)}
@@ -195,7 +205,7 @@ h2 small{font-size:14px;font-weight:600;color:var(--mut);margin-left:8px}
 
   <section>
     <h2>기록<small id="hcnt"></small></h2>
-    <div class="hbox" id="hbox" tabindex="0" aria-label="기록 목록"><ul id="hist"></ul></div>
+    <div class="hbox" id="hbox" tabindex="0" aria-label="기록 목록"><div id="hist"></div></div>
   </section>
 
   <section>
@@ -258,7 +268,7 @@ const load=k=>{try{const v=JSON.parse(ls.get(k));return Array.isArray(v)?v:[]}ca
 const WD='일월화수목금토', LK='tenk-logs-v1', AK='tenk-acts-v1';
 let logs=load(LK), acts=load(AK), cur=ls.get('tenk-act'), pace=+ls.get('tenk-pace')||28, shown=30, last=null, tTimer=0, onConfirm=null, editing=null, pick=0;
 let sel=new Date(); sel.setHours(0,0,0,0);
-let touched=false, shownDay=today();
+let touched=false, shownDay=today(), openK={};
 
 function freeColor(skip){const used=new Set(acts.filter(a=>a!==skip).map(a=>a.c));const i=PAL.findIndex((_,i)=>!used.has(i));return i<0?0:i}
 function norm(){
@@ -380,7 +390,15 @@ function render(){
 
   const sorted=[...mine].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.at||0)-(a.at||0));
   $('hcnt').textContent=sorted.length?sorted.length.toLocaleString()+'개':'';
-  $('hist').innerHTML=sorted.length?sorted.map(l=>{const d=parse(l.date);return`<li><div><div class="d">${d.getFullYear()!==cy?d.getFullYear()+'년 ':''}${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})</div>${l.memo?`<div class="m">${esc(l.memo)}</div>`:''}</div><span class="h num">+${esc(hrs(+l.min||0))}h</span><button type="button" data-del="${esc(l.id)}" aria-label="삭제">×</button></li>`}).join(''):'<li class="empty">아직 기록이 없어요. 위에서 첫 연습을 더해 보세요.</li>';
+  // 연 → 월로 접히는 기록 목록. 처음에는 가장 최근 연·월만 펼침
+  if(!sorted.length){$('hist').innerHTML='<p class="empty">아직 기록이 없어요. 위에서 첫 연습을 더해 보세요.</p>';return}
+  const top=sorted[0].date, openSet=openK[cur]||(openK[cur]=new Set(['y'+top.slice(0,4),'m'+top.slice(0,7)]));
+  const sumOf=a=>`${hrs(a.reduce((s,l)=>s+(+l.min||0),0))}시간 · ${a.length}회`, years=new Map();
+  for(const l of sorted){const y=l.date.slice(0,4),m=l.date.slice(0,7);if(!years.has(y))years.set(y,new Map());const M=years.get(y);if(!M.has(m))M.set(m,[]);M.get(m).push(l)}
+  const row=l=>{const d=parse(l.date);return`<li><div><div class="d">${d.getDate()}일 (${WD[d.getDay()]})</div>${l.memo?`<div class="m">${esc(l.memo)}</div>`:''}</div><span class="h num">+${esc(hrs(+l.min||0))}h</span><button type="button" data-del="${esc(l.id)}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 기록 삭제">×</button></li>`};
+  $('hist').innerHTML=[...years].map(([y,M])=>{const all=[...M.values()].flat();
+    return`<details class="yr" data-k="y${y}"${openSet.has('y'+y)?' open':''}><summary><b>${y}년</b><span>${sumOf(all)}</span></summary>`+
+      [...M].map(([m,L])=>`<details class="mo" data-k="m${m}"${openSet.has('m'+m)?' open':''}><summary><b>${+m.slice(5)}월</b><span>${sumOf(L)}</span></summary><ul>${L.map(row).join('')}</ul></details>`).join('')+'</details>'}).join('');
 }
 
 function renderPre(){
@@ -391,7 +409,7 @@ function renderPre(){
 
 function toast(msg,undo){
   $('tMsg').textContent=msg; last=undo||null; $('tUndo').hidden=!undo;
-  $('toast').classList.add('on'); clearTimeout(tTimer); tTimer=setTimeout(()=>{$('toast').classList.remove('on');last=null},6000);
+  $('toast').classList.add('on'); clearTimeout(tTimer); tTimer=setTimeout(()=>{$('toast').classList.remove('on');last=null},8000);
 }
 function ask(msg,fn){$('cMsg').textContent=msg;onConfirm=fn;$('confirm').classList.add('on');$('cy').focus()}
 
@@ -545,6 +563,7 @@ document.addEventListener('keydown',e=>{
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 $('gsheet').addEventListener('click',e=>{if(e.target.id==='gsheet')$('gsheet').classList.remove('on')});
 $('gIn').addEventListener('input',drawGoal);
+$('hist').addEventListener('toggle',e=>{const k=e.target.dataset?.k,S=openK[cur];if(!k||!S)return;e.target.open?S.add(k):S.delete(k)},true);
 $('date').addEventListener('change',e=>{if(e.target.value){touched=e.target.value!==today();sel=parse(e.target.value);renderDate()}});
 // 앱을 닫지 않고 날짜가 바뀐 뒤 다시 열었을 때: 날짜를 직접 바꾸지 않았다면 오늘로 맞추고 통계도 새로 계산
 function refreshDay(){
