@@ -1,6 +1,6 @@
 {
   "name": "만 시간 카운터",
-  "short_name": "만 시간",
+  "short_name": "만 시간 카운터",
   "description": "무엇이든 연습한 시간을 더해 1만 시간까지 세는 카운터",
   "lang": "ko",
   "start_url": "./",
