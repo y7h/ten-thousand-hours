@@ -1,5 +1,5 @@
 // 오프라인에서도 열리도록 앱 파일을 캐시. 파일을 고치면 VERSION을 올리세요.
-const VERSION = 'tenk-v7';
+const VERSION = 'tenk-v8';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 self.addEventListener('install', e => {
   // 서버의 최신 파일을 받도록 브라우저 저장본(HTTP 캐시)을 건너뜀

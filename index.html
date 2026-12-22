@@ -105,7 +105,12 @@ form{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:16p
 .wk .t i{display:block;height:100%;background:var(--btn);border-radius:5px;min-width:2px}
 .wk .v{text-align:end;font-variant-numeric:tabular-nums}
 
-#hist{list-style:none;margin:0;padding:0}
+#hist{list-style:none;margin:0;padding:0 14px}
+.hbox{max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;border-radius:16px;-webkit-overflow-scrolling:touch;
+ background:linear-gradient(var(--card) 30%,transparent) top/100% 28px no-repeat local,linear-gradient(transparent,var(--card) 70%) bottom/100% 28px no-repeat local,
+ radial-gradient(farthest-side at 50% 0,rgba(0,0,0,.14),transparent) top/100% 12px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(0,0,0,.14),transparent) bottom/100% 12px no-repeat scroll,var(--card)}
+#hist li:last-child{border-bottom:0}
+h2 small{font-size:14px;font-weight:600;color:var(--mut);margin-left:8px}
 #hist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 #hist .d{font-weight:600}
 #hist .m{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
@@ -189,9 +194,8 @@ form{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:16p
   </section>
 
   <section>
-    <h2>기록</h2>
-    <ul id="hist"></ul>
-    <button id="more" type="button" hidden>더 보기</button>
+    <h2>기록<small id="hcnt"></small></h2>
+    <div class="hbox" id="hbox" tabindex="0" aria-label="기록 목록"><ul id="hist"></ul></div>
   </section>
 
   <section>
@@ -375,8 +379,8 @@ function render(){
   $('wk').innerHTML=weeks.map(w=>{const thisW=w.s.getTime()===mon.getTime();return`<div><span class="dl">${md(w.s)} – ${md(w.e)}${thisW?'<em>이번 주</em>':''}</span><div class="t"><i style="width:${w.v/mx*100}%"></i></div><span class="v">${hrs(w.v)}h</span></div>`}).join('');
 
   const sorted=[...mine].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.at||0)-(a.at||0));
-  $('hist').innerHTML=sorted.length?sorted.slice(0,shown).map(l=>{const d=parse(l.date);return`<li><div><div class="d">${d.getFullYear()!==cy?d.getFullYear()+'년 ':''}${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})</div>${l.memo?`<div class="m">${esc(l.memo)}</div>`:''}</div><span class="h num">+${esc(hrs(+l.min||0))}h</span><button type="button" data-del="${esc(l.id)}" aria-label="삭제">×</button></li>`}).join(''):'<li class="empty">아직 기록이 없어요. 위에서 첫 연습을 더해 보세요.</li>';
-  $('more').hidden=sorted.length<=shown;
+  $('hcnt').textContent=sorted.length?sorted.length.toLocaleString()+'개':'';
+  $('hist').innerHTML=sorted.length?sorted.map(l=>{const d=parse(l.date);return`<li><div><div class="d">${d.getFullYear()!==cy?d.getFullYear()+'년 ':''}${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})</div>${l.memo?`<div class="m">${esc(l.memo)}</div>`:''}</div><span class="h num">+${esc(hrs(+l.min||0))}h</span><button type="button" data-del="${esc(l.id)}" aria-label="삭제">×</button></li>`}).join(''):'<li class="empty">아직 기록이 없어요. 위에서 첫 연습을 더해 보세요.</li>';
 }
 
 function renderPre(){
@@ -499,7 +503,7 @@ document.addEventListener('click',e=>{
   const pk=e.target.closest('[data-pick]');
   if(pk){try{$('date').showPicker()}catch{}return}
   const t=e.target.closest('button'); if(!t)return;
-  if(t.dataset.act){if(t.dataset.act===cur&&!curAct().virtual){openSheet(curAct());return}cur=t.dataset.act;ls.set('tenk-act',cur);shown=30;render()}
+  if(t.dataset.act){if(t.dataset.act===cur&&!curAct().virtual){openSheet(curAct());return}cur=t.dataset.act;ls.set('tenk-act',cur);render();$('hbox').scrollTop=0}
   else if(t.id==='addAct')openSheet(null);
   else if(t.id==='edit')openSheet(curAct());
   else if(t.dataset.sw){pick=+t.dataset.sw;drawSw()}
@@ -529,7 +533,6 @@ document.addEventListener('click',e=>{
   else if(t.id==='cn'){$('confirm').classList.remove('on');onConfirm=null}
   else if(t.id==='cy'){$('confirm').classList.remove('on');const f=onConfirm;onConfirm=null;f?.()}
   else if(t.id==='tUndo'&&last){const f=last;last=null;$('toast').classList.remove('on');f();persist();render()}
-  else if(t.id==='more'){shown+=30;render()}
   else if(t.id==='exp')exportBackup();
   else if(t.id==='imp')$('file').click();
 });
